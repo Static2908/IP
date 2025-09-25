@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Vitals - MediSense</title>
+    <style>
+        body {
+            background: #f0f4f8;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .header {
+            background: #2d6a4f;
+            color: #fff;
+            padding: 18px 0;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .vitals-container {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            width: 400px;
+            margin: 48px auto;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .vital-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+        .vital-label {
+            color: #2d6a4f;
+            font-weight: bold;
+        }
+        .back-btn {
+            background: #40916c;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 18px;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background: #2d6a4f;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Live Vitals</div>
+    <div class="vitals-container">
+        <div class="vital-row">
+            <span class="vital-label">Heart Rate:</span>
+            <span id="heartRate">-- bpm</span>
+        </div>
+        <div class="vital-row">
+            <span class="vital-label">Blood Pressure:</span>
+            <span id="bloodPressure">-- mmHg</span>
+        </div>
+        <div class="vital-row">
+            <span class="vital-label">Body Temperature:</span>
+            <span id="bodyTemp">-- °C</span>
+        </div>
+        <div class="vital-row">
+            <span class="vital-label">SpO₂:</span>
+            <span id="spo2">-- %</span>
+        </div>
+        <button class="back-btn" onclick="window.location.href='Index.html'">Back to Dashboard</button>
+    </div>
+    <script>
+        // Simulate live data
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function updateVitals() {
+            document.getElementById('heartRate').textContent = randomInt(60, 100) + " bpm";
+            document.getElementById('bloodPressure').textContent = randomInt(110, 140) + "/" + randomInt(70, 90) + " mmHg";
+            document.getElementById('bodyTemp').textContent = (36 + Math.random()).toFixed(1) + " °C";
+            document.getElementById('spo2').textContent = randomInt(95, 100) + " %";
+        }
+        setInterval(updateVitals, 3000);
+        updateVitals();
+    </script>
+</body>
+</html>

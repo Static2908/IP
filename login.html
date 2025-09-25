@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MediSense - Welcome</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #b7e4c7 0%, #40916c 100%);
+            font-family: 'Roboto', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .info-container {
+            background: #fff;
+            padding: 48px 36px 36px 36px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            width: 400px;
+            text-align: center;
+            animation: fadein 1.2s;
+        }
+        .info-header {
+            color: #2d6a4f;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .info-sub {
+            color: #40916c;
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .info-text {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+        .start-btn {
+            background: linear-gradient(90deg, #2d6a4f 60%, #40916c 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 14px 0;
+            width: 70%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(64,145,108,0.08);
+            transition: background 0.2s, transform 0.1s;
+        }
+        .start-btn:hover {
+            background: linear-gradient(90deg, #40916c 60%, #2d6a4f 100%);
+            transform: translateY(-2px) scale(1.04);
+        }
+        .login-container {
+            background: #fff;
+            padding: 40px 32px 32px 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            width: 350px;
+            transition: box-shadow 0.2s;
+            display: none;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #2d6a4f;
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #40916c;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #2d6a4f;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b7e4c7;
+            border-radius: 6px;
+            font-size: 16px;
+            background: #f8f9fa;
+            transition: border 0.2s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border: 1.5px solid #40916c;
+            outline: none;
+            background: #e9f5ee;
+        }
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        button {
+            flex: 1;
+            padding: 12px 0;
+            background: linear-gradient(90deg, #2d6a4f 60%, #40916c 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(64,145,108,0.08);
+            transition: background 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #40916c 60%, #2d6a4f 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .error-message {
+            color: #d90429;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .success-message {
+            color: #40916c;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .toggle-link {
+            display: block;
+            text-align: center;
+            margin: 10px 0;
+            color: #2d6a4f;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.98rem;
+        }
+        @media (max-width: 480px) {
+            .info-container, .login-container {
+                width: 95vw;
+                padding: 24px 8px;
+            }
+        }
+        @keyframes fadein {
+            from { opacity: 0; transform: scale(0.95);}
+            to { opacity: 1; transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+    <!-- Info Section -->
+    <div class="info-container" id="infoContainer">
+        <div class="info-header">MediSense</div>
+        <div class="info-sub">Smart Health Monitoring System</div>
+        <div class="info-text">
+            Welcome to <b>MediSense</b>!<br><br>
+            MediSense is an advanced smart health monitoring platform designed to empower patients and healthcare professionals. <br><br>
+            <b>What we do:</b>
+            <ul style="text-align:left; margin: 12px 0 0 18px; color:#333; font-size:1rem;">
+                <li>Monitor live patient vitals in real-time</li>
+                <li>Visualize health trends with interactive graphs</li>
+                <li>Receive instant alerts for abnormal health parameters</li>
+                <li>Access and manage patient information securely</li>
+            </ul>
+            <br>
+            Your health, our technology.<br>
+            <span style="color:#40916c;font-weight:500;">Get started by logging in below.</span>
+        </div>
+        <button class="start-btn" onclick="showLogin()">Login</button>
+    </div>
+    <!-- Login Section -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-header">MediSense</div>
+        <h2>Smart Health Monitoring System</h2>
+        <form id="loginForm">
+            <div id="errorMsg" class="error-message"></div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <div class="button-row">
+                <button type="submit">Login</button>
+                <button type="button" id="showSignup">Sign Up</button>
+            </div>
+        </form>
+        <form id="signupForm" style="display:none;">
+            <div id="signupMsg" class="error-message"></div>
+            <div id="signupSuccess" class="success-message"></div>
+            <div class="form-group">
+                <label for="newUsername">New Username</label>
+                <input type="text" id="newUsername" name="newUsername" required>
+            </div>
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" name="newPassword" required>
+            </div>
+            <div class="button-row">
+                <button type="submit">Sign Up</button>
+                <button type="button" id="showLogin">Login</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        // Show login and hide info
+        function showLogin() {
+            document.getElementById('infoContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'block';
+        }
+
+        // Always get credentials from localStorage (or default)
+        function getCredentials() {
+            const stored = localStorage.getItem('credentials');
+            if (stored) {
+                return new Map(Object.entries(JSON.parse(stored)));
+            }
+            return new Map([
+                ["user1", "pass1"],
+                ["doctor", "med123"],
+                ["admin", "adminpass"]
+            ]);
+        }
+
+        function saveCredentials(credentials) {
+            localStorage.setItem('credentials', JSON.stringify(Object.fromEntries(credentials)));
+        }
+
+        // LOGIN
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const credentials = getCredentials();
+
+            if (credentials.has(username) && credentials.get(username) === password) {
+                localStorage.setItem('loggedInUser', username);
+                window.location.href = "Index.html";
+            } else {
+                document.getElementById('errorMsg').textContent = "Invalid username or password.";
+            }
+        });
+
+        // SIGNUP
+        document.getElementById('showSignup').addEventListener('click', function() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        });
+
+        document.getElementById('showLogin').addEventListener('click', function() {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newUsername = document.getElementById('newUsername').value.trim();
+            const newPassword = document.getElementById('newPassword').value;
+            const credentials = getCredentials();
+
+            if (!newUsername || !newPassword) {
+                document.getElementById('signupMsg').textContent = "Please enter both username and password.";
+                document.getElementById('signupSuccess').textContent = "";
+                return;
+            }
+            if (credentials.has(newUsername)) {
+                document.getElementById('signupMsg').textContent = "Username already exists.";
+                document.getElementById('signupSuccess').textContent = "";
+            } else {
+                credentials.set(newUsername, newPassword);
+                saveCredentials(credentials);
+                localStorage.setItem('loggedInUser', newUsername); // Set as logged in
+                // Redirect to patientdetails.html for first-time details entry
+                window.location.href = "patientdetails.html";
+            }
+        });
+    </script>
+</body>
+</html>

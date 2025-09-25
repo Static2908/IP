@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Info - MediSense</title>
+    <style>
+        body { background: #f0f4f8; font-family: Arial, sans-serif; margin: 0; }
+        .header { background: #2d6a4f; color: #fff; padding: 18px 0; text-align: center; font-size: 2rem; font-weight: bold; }
+        .info-container { background: #fff; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); width: 400px; margin: 48px auto; padding: 32px 24px; text-align: left; }
+        .info-label { color: #2d6a4f; font-weight: bold; }
+        .back-btn { background: #40916c; color: #fff; border: none; border-radius: 4px; padding: 10px 0; cursor: pointer; font-size: 1rem; width: 100%; margin-top: 18px; transition: background 0.2s; }
+        .back-btn:hover { background: #2d6a4f; }
+    </style>
+</head>
+<body>
+    <div class="header">Patient Info</div>
+    <div class="info-container">
+        <div>
+            <span class="info-label">Patient Name:</span>
+            <span id="patientName">--</span>
+        </div>
+        <div>
+            <span class="info-label">Age:</span>
+            <span id="patientAge">--</span>
+        </div>
+        <div>
+            <span class="info-label">Patient ID:</span>
+            <span id="patientId">--</span>
+        </div>
+        <div>
+            <span class="info-label">Condition:</span>
+            <span id="patientCondition">--</span>
+        </div>
+        <div style="margin-top:24px;">
+            <span class="info-label">Medical History:</span>
+            <ul id="medicalHistory" style="margin-top:8px;"></ul>
+        </div>
+        <div style="margin-top:24px;">
+            <span class="info-label">Doctor's Medication:</span>
+            <div id="doctorMedication" style="margin-top:8px; color:#1b4332; font-weight:bold;">No medication yet.</div>
+        </div>
+        <button class="back-btn" onclick="window.location.href='Index.html'">Back to Dashboard</button>
+    </div>
+    <script>
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        let patientDetails = { name: '--', age: '--', condition: '--', patientId: '--' };
+        if (loggedInUser) {
+            const details = localStorage.getItem('patientDetails_' + loggedInUser);
+            if (details) {
+                patientDetails = JSON.parse(details);
+            }
+        }
+        document.getElementById('patientName').textContent = patientDetails.name || '--';
+        document.getElementById('patientAge').textContent = patientDetails.age || '--';
+        document.getElementById('patientCondition').textContent = patientDetails.condition || '--';
+        document.getElementById('patientId').textContent = patientDetails.patientId || '--';
+
+        // Display per-user medical history
+        const historyList = document.getElementById('medicalHistory');
+        const history = JSON.parse(localStorage.getItem('medicalHistory_' + loggedInUser) || "[]");
+        if (history.length === 0) {
+            historyList.innerHTML = "<li>No medical history found.</li>";
+        } else {
+            historyList.innerHTML = history.map(item =>
+                `<li>
+                    <b>${item.date}:</b>
+                    HR: ${item.heartRate || '--'} bpm,
+                    BP: ${item.bloodPressure || '--'} mmHg,
+                    Temp: ${item.bodyTemp || '--'} °C,
+                    SpO₂: ${item.spo2 || '--'} %
+                </li>`
+            ).reverse().join('');
+        }
+
+        // Show doctor's medication only
+        const suggestionRaw = localStorage.getItem('doctorSuggestion_' + loggedInUser);
+        if (suggestionRaw) {
+            try {
+                const suggestion = JSON.parse(suggestionRaw);
+                document.getElementById('doctorMedication').textContent = suggestion.medication
+                    ? suggestion.medication
+                    : "No medication yet.";
+            } catch {
+                document.getElementById('doctorMedication').textContent = suggestionRaw;
+            }
+        } else {
+            document.getElementById('doctorMedication').textContent = "No medication yet.";
+        }
+
+        // Show treated status if record is closed
+        const closed = localStorage.getItem('closed_' + loggedInUser) === 'true';
+        if (closed) {
+            document.querySelector('.info-container').insertAdjacentHTML('afterbegin',
+                '<div style="color:#2d6a4f;font-weight:bold;margin-bottom:12px;">Status: Treated (Record Closed)</div>');
+        }
+
+        // Real-time update
+        window.addEventListener('storage', function(e) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Login - MediSense</title>
+    <style>
+        body { background: #e9f5ee; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-container { background: #fff; padding: 40px 32px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); width: 350px; }
+        .login-header { text-align: center; margin-bottom: 18px; color: #2d6a4f; font-size: 2rem; font-weight: bold; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 6px; color: #2d6a4f; font-weight: 500; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 12px; border: 1px solid #b7e4c7; border-radius: 6px; font-size: 16px; background: #f8f9fa; }
+        .login-btn, .signup-btn { width: 100%; padding: 12px 0; background: #40916c; color: #fff; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .login-btn:hover, .signup-btn:hover { background: #2d6a4f; }
+        .error-message { color: #d90429; text-align: center; margin-bottom: 10px; font-weight: 500; }
+        .toggle-link { display: block; text-align: center; margin: 10px 0; color: #2d6a4f; cursor: pointer; text-decoration: underline; font-size: 0.98rem; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">Doctor Login</div>
+        <form id="doctorLoginForm">
+            <div id="errorMsg" class="error-message"></div>
+            <div class="form-group">
+                <label for="doctorUsername">Username</label>
+                <input type="text" id="doctorUsername" required>
+            </div>
+            <div class="form-group">
+                <label for="doctorPassword">Password</label>
+                <input type="password" id="doctorPassword" required>
+            </div>
+            <button class="login-btn" type="submit">Login</button>
+            <span class="toggle-link" id="showDoctorSignup">Sign Up as Doctor</span>
+        </form>
+        <form id="doctorSignupForm" style="display:none;">
+            <div id="signupMsg" class="error-message"></div>
+            <div class="form-group">
+                <label for="newDoctorUsername">New Username</label>
+                <input type="text" id="newDoctorUsername" required>
+            </div>
+            <div class="form-group">
+                <label for="newDoctorPassword">New Password</label>
+                <input type="password" id="newDoctorPassword" required>
+            </div>
+            <button class="signup-btn" type="submit">Sign Up</button>
+            <span class="toggle-link" id="showDoctorLogin">Back to Login</span>
+        </form>
+    </div>
+    <script>
+        function getDoctorCredentials() {
+            const stored = localStorage.getItem('doctorCredentials');
+            if (stored) {
+                return new Map(Object.entries(JSON.parse(stored)));
+            }
+            return new Map([["doctor", "med123"]]);
+        }
+        function saveDoctorCredentials(credentials) {
+            localStorage.setItem('doctorCredentials', JSON.stringify(Object.fromEntries(credentials)));
+        }
+        document.getElementById('doctorLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('doctorUsername').value.trim();
+            const password = document.getElementById('doctorPassword').value;
+            const credentials = getDoctorCredentials();
+            if (credentials.has(username) && credentials.get(username) === password) {
+                localStorage.setItem('doctorLoggedIn', 'true');
+                window.location.href = "doctor_dashboard.html";
+            } else {
+                document.getElementById('errorMsg').textContent = "Invalid doctor credentials.";
+            }
+        });
+        document.getElementById('showDoctorSignup').onclick = function() {
+            document.getElementById('doctorLoginForm').style.display = 'none';
+            document.getElementById('doctorSignupForm').style.display = 'block';
+        };
+        document.getElementById('showDoctorLogin').onclick = function() {
+            document.getElementById('doctorSignupForm').style.display = 'none';
+            document.getElementById('doctorLoginForm').style.display = 'block';
+        };
+        document.getElementById('doctorSignupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newUsername = document.getElementById('newDoctorUsername').value.trim();
+            const newPassword = document.getElementById('newDoctorPassword').value;
+            const credentials = getDoctorCredentials();
+            if (!newUsername || !newPassword) {
+                document.getElementById('signupMsg').textContent = "Please enter both username and password.";
+                return;
+            }
+            if (credentials.has(newUsername)) {
+                document.getElementById('signupMsg').textContent = "Username already exists.";
+            } else {
+                credentials.set(newUsername, newPassword);
+                saveDoctorCredentials(credentials);
+                localStorage.setItem('doctorLoggedIn', 'true');
+                window.location.href = "doctor_dashboard.html";
+            }
+        });
+    </script>
+</body>
+</html>
